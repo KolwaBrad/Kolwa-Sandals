@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safari Sandals - Bespoke African Craftsmanship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sand-light: #F8F5F0;
+            --ocean-deep: #1A4A66;
+            --brown-rich: #6D4C41;
+            --brown-dark: #4E342E;
+            --black-deep: #1B1B1B;
+            --gold-accent: #B08D57;
+            --white-cream: #FFFCF5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--brown-rich);
+            background-color: var(--white-cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: padding 0.4s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--brown-dark);
+            text-decoration: none;
+            transition: color 0.4s ease;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brown-dark);
+            font-weight: 400;
+            transition: color 0.4s ease;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--brown-dark);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .mobile-menu li {
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--brown-dark);
+            font-weight: 400;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            height: calc(100vh - 88px);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            object-fit: cover;
+            /* Removed blur filter for clearer video */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(78, 52, 46, 0.3); /* Reduced opacity for clearer video */
+            z-index: -1;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 1600px;
+            width: 100%;
+            text-align: center;
+            padding: 0 5%;
+            margin: 0 auto;
+            animation: fadeIn 2s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero .brand-name {
+            display: block;
+        }
+        
+        .hero .tagline {
+            display: block;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            border-radius: 5px;
+            font-weight: 400;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: var(--brown-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 7rem 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--brown-dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 2px;
+            background: var(--gold-accent);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--white-cream);
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .about-text.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--brown-rich);
+            line-height: 1.9;
+            max-width: 550px;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .about-image-wrapper.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-image {
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Catalogue Section */
+        #catalogue {
+            background: var(--sand-light);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--white-cream);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #EAE0D5;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .product-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .product-image {
+            overflow: hidden;
+            height: 450px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 2rem 1.8rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--brown-dark);
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            color: var(--gold-accent);
+            font-weight: 500;
+        }
+
+        /* Branding Section */
+        #branding {
+            background: var(--white-cream);
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .concept-card {
+            text-align: center;
+            padding: 2.5rem;
+            border: 1px solid #EAE0D5;
+            border-radius: 5px;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .concept-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-accent);
+            background: #FFFCF5;
+        }
+
+        .concept-icon {
+            height: 50px;
+            width: 50px;
+            margin: 0 auto 1.5rem;
+            color: var(--gold-accent);
+        }
+
+        .concept-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .concept-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--brown-dark);
+        }
+
+        .concept-text {
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: var(--sand-light);
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--brown-dark);
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            color: var(--brown-rich);
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+        }
+        
+        .final-cta .cta-button {
+            border-color: var(--brown-dark);
+            color: var(--brown-dark);
+        }
+
+        .final-cta .cta-button:hover {
+            background: var(--brown-dark);
+            color: var(--white-cream);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--brown-dark);
+            color: var(--white-cream);
+            padding: 5rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 252, 245, 0.7);
+            text-decoration: none;
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold-accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 252, 245, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: rgba(255, 252, 245, 0.7);
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .social-icon:hover {
+            background: var(--gold-accent);
+            border-color: var(--gold-accent);
+            color: var(--brown-dark);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 252, 245, 0.3);
+            background: transparent;
+            color: var(--white-cream);
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 252, 245, 0.5);
+        }
+        
+        .newsletter-form button {
+            padding: 0.8rem 1.2rem;
+            background: var(--gold-accent);
+            color: var(--brown-dark);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 5px;
+            max-width: 800px;
+            width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .modal-info {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--brown-dark);
+            margin-bottom: 1rem;
+        }
+
+        .modal-description {
+            color: var(--brown-rich);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            color: var(--gold-accent);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-order {
+            flex: 1;
+            padding: 1rem;
+            background: var(--brown-dark);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background: var(--black-deep);
+        }
+
+        .btn-close {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            color: var(--brown-rich);
+            border: 1px solid var(--brown-rich);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            background: var(--brown-rich);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: clamp(3rem, 7vw, 5rem);
+            }
+            
+            section {
+                padding: 5rem 5%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                height: calc(100vh - 70px);
+            }
+            
+            .hero-content {
+                padding: 0 10%;
+            }
+            
+            .hero h1 {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 0.85rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image img {
+                height: 400px;
+            }
+            
+            section {
+                padding: 4rem 5%;
+            }
+            
+            .section-title {
+                font-size: clamp(2rem, 8vw, 3rem);
+                margin-bottom: 3rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .concepts-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .concept-card {
+                padding: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-section:first-child,
+            .footer-section:last-child {
+                grid-column: 1 / -1;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .newsletter-form button {
+                align-self: flex-start;
+            }
+            
+            .modal-content {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .modal-image {
+                height: 300px;
+            }
+            
+            .modal-info {
+                padding: 2rem;
+            }
+            
+            .modal-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 5%;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .hero {
+                height: calc(100vh - 60px);
+            }
+            
+            .hero-content {
+                padding: 0 5%;
+            }
+            
+            .hero h1 {
+                font-size: clamp(2rem, 12vw, 3rem);
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            section {
+                padding: 3rem 5%;
+            }
+            
+            .about-text p {
+                font-size: 1rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+                margin-top: 2rem;
+            }
+            
+            .product-card {
+                margin-bottom: 1rem;
+            }
+            
+            .product-image {
+                height: 300px;
+            }
+            
+            .product-info {
+                padding: 1.5rem;
+            }
+            
+            .concept-card {
+                padding: 1.5rem;
+            }
+            
+            .concept-title {
+                font-size: 1.3rem;
+            }
+            
+            .final-cta {
+                padding: 4rem 5%;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .modal-info {
+                padding: 1.5rem;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Improved video responsiveness */
+        @media (max-width: 768px) {
+            .hero-video {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-video {
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">Safari Sandals</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Story</a></li>
+                <li><a href="#catalogue">Collection</a></li>
+                <li><a href="#branding">Heritage</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <div class="mobile-menu" id="mobileMenu">
+                <ul>
+                    <li><a href="#hero" onclick="closeMobileMenu()">Home</a></li>
+                    <li><a href="#about" onclick="closeMobileMenu()">Story</a></li>
+                    <li><a href="#catalogue" onclick="closeMobileMenu()">Collection</a></li>
+                    <li><a href="#branding" onclick="closeMobileMenu()">Heritage</a></li>
+                    <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="Images/artisan-crafting.png">
+            <source src="your-video5.mp4" type="video/mp4">
+            <source src="your-video5.webm" type="video/webm">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>
+                <span class="brand-name">Safari Sandals</span>
+                <span class="tagline">Bespoke Craftsmanship</span>
+            </h1>
+            <p class="hero-subtitle">Handcrafted artistry from the heart of Africa, designed for the modern world.</p>
+            <a href="#catalogue" class="cta-button">Discover the Collection</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Born from the sun-kissed shores of Kenya's coast, Safari Sandals emerges as a testament to African artistry and urban sophistication. Each pair tells a story of heritage, woven through generations of skilled craftspeople who understand that true luxury lies in the details.</p>
+                <p>Our journey began in the bustling streets of coastal Kenya, where traditional techniques meet contemporary design. We believe that footwear should be more than protection—it should be an expression of culture, a celebration of craftsmanship, and a bridge between ancestral wisdom and modern elegance.</p>
+                <p>Every Safari sandal is meticulously handcrafted using premium materials, embodying the spirit of African coastal living while embracing the dynamic energy of urban African culture. We don't just make sandals; we create experiences that connect you to the rich tapestry of African heritage.</p>
+            </div>
+            <div class="about-image-wrapper">
+                <div class="about-image">
+                    <img src="Images/artisan-crafting.png" alt="African Artisan Crafting">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogue">
+        <h2 class="section-title">Our Collection</h2>
+        <div class="product-grid">
+            <div class="product-card" onclick="openModal('Coastal Breeze', 'Inspired by the gentle waves of the Indian Ocean, these sandals feature hand-woven straps and premium leather soles for ultimate comfort.', '$120', 'Images/coastal-breeze.png')">
+                <div class="product-image"><img src="Images/coastal-breeze.png" alt="Coastal Breeze Sandals"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Coastal Breeze</h3>
+                    <p class="product-price">$120</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openModal('Urban Safari', 'Bold design meets African heritage in these statement sandals, perfect for the modern urban explorer.', '$150', 'Images/urban-safari.png')">
+                <div class="product-image"><img src="Images/urban-safari.png" alt="Urban Safari Sandals"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Urban Safari</h3>
+                    <p class="product-price">$150</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openModal('Golden Dunes', 'Luxurious gold-accented sandals that capture the essence of African sunsets and desert sands.', '$180', 'Images/golden-dunes.png')">
+                <div class="product-image"><img src="Images/golden-dunes.png" alt="Golden Dunes Sandals"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Golden Dunes</h3>
+                    <p class="product-price">$180</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openModal('Heritage Walker', 'Traditional patterns meet contemporary comfort in these versatile everyday sandals.', '$95', 'Images/heritage-walker.png')">
+                <div class="product-image"><img src="Images/heritage-walker.png" alt="Heritage Walker Sandals"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Heritage Walker</h3>
+                    <p class="product-price">$95</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openModal('Ocean Waves', 'Flowing designs inspired by the rhythm of coastal waters, crafted for elegance and comfort.', '$135', 'Images/ocean-waves.png')">
+                <div class="product-image"><img src="Images/ocean-waves.png" alt="Ocean Waves Sandals"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Ocean Waves</h3>
+                    <p class="product-price">$135</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openModal('Sunset Glory', 'Premium limited edition sandals featuring intricate beadwork and sunset-inspired color palette.', '$220', 'Images/sunset-glory.png')">
+                <div class="product-image"><img src="Images/sunset-glory.png" alt="Sunset Glory Sandals"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Sunset Glory</h3>
+                    <p class="product-price">$220</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="branding">
+        <h2 class="section-title">Our Heritage</h2>
+        <div class="concepts-grid">
+            <div class="concept-card">
+                <div class="concept-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                <h3 class="concept-title">Luxury</h3>
+                <p class="concept-text">Every stitch, every curve, every detail speaks of uncompromising quality and timeless elegance that transcends seasons.</p>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div>
+                <h3 class="concept-title">Class</h3>
+                <p class="concept-text">Sophisticated design meets refined aesthetics, creating footwear that elevates every step with grace and dignity.</p>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1h-2v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+                <h3 class="concept-title">African Roots</h3>
+                <p class="concept-text">Deep connection to ancestral traditions and cultural heritage, honoring the rich tapestry of African craftsmanship.</p>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15 11V5l-3-3-3 3v6H5v11h14V11h-4zm-4-2h2v1h-2V9zm2 2h-2v1h2v-1zM9 9h2v1H9V9zm2 2H9v1h2v-1zm-2 2h2v1H9v-1zm2 2h-2v1h2v-1zm4 1h-2v-1h2v1zm0-2h-2v-1h2v1zm0-2h-2v-1h2v1z"/></svg></div>
+                <h3 class="concept-title">Urban Edge</h3>
+                <p class="concept-text">Contemporary design sensibilities that resonate with the dynamic pulse of modern African urban culture.</p>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.99 10.73c-1.04-3.53-4.14-6.2-7.99-6.2-1.85 0-3.58.59-5 1.58V3H7v7h7v-2H9.21c1.02-.91 2.38-1.5 3.79-1.5 2.97 0 5.46 2.16 5.96 5H17v2h6v-2.03c-.01-.09-.01-.18-.01-.24zM2.01 13.27c1.04 3.53 4.14 6.2 7.99 6.2 1.85 0 3.58-.59 5-1.58v2.58H17v-7h-7v2h4.79c-1.02.91-2.38 1.5-3.79 1.5-2.97 0-5.46-2.16-5.96-5H7v-2H1v2.03c.01.09.01.18.01.24z"/></svg></div>
+                <h3 class="concept-title">Coastal Inspiration</h3>
+                <p class="concept-text">Drawing from the serene beauty of Kenya's coastline, where ocean meets land in perfect harmony.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta" id="contact">
+        <h2 class="cta-title">Step Into the Story</h2>
+        <p class="cta-subtitle">Own Your Pair of Safari Sandals Today</p>
+        <a href="#catalogue" class="cta-button">Start Your Journey</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Safari Sandals</h3>
+                <p>Handcrafted with African Soul</p>
+                <p>Bringing you closer to heritage through every step.</p>
+            </div>
+            
+             <div class="footer-section">
+                <h3>Explore</h3>
+                <p><a href="#about">Our Story</a></p>
+                <p><a href="#catalogue">Collection</a></p>
+                <p><a href="#branding">Heritage</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: hello@safarisandals.com</p>
+                <p>Phone: +254 700 123 456</p>
+                <p>Mombasa, Kenya</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive designs and cultural stories.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button>Subscribe</button>
+                </div>
+                 <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z" /></svg></a>
+                    <a href="#" class="social-icon" aria-label="TikTok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5.52 4.5 10.02 10 10.02 5.5 0 10-4.5 10-10.02C22 6.53 17.5 2.04 12 2.04zM16.5 12.06h-2.1v6.88h-2.9V12.06H9.7v-2.6h1.8v-1.74c0-1.8 1.1-2.8 2.7-2.8h1.5v2.6h-1.1c-.8 0-1 .38-1 .92v1.02h2.2l-.3 2.6z" /></svg></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Safari Sandals. All rights reserved. | Crafted with love in Kenya.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <img class="modal-image" id="modalImage" src="" alt="Sandal Image">
+            <div class="modal-info">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <p class="modal-description" id="modalDescription"></p>
+                <p class="modal-price" id="modalPrice"></p>
+                <div class="modal-buttons">
+                    <button class="btn-order" onclick="orderNow()">Order Now</button>
+                    <button class="btn-close" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            const animatedElements = document.querySelectorAll('.about-text, .about-image-wrapper, .product-card, .concept-card');
+            animatedElements.forEach((el, index) => {
+                el.style.transitionDelay = `${(index % 3) * 0.15}s`;
+                observer.observe(el);
+            });
+        });
+
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('active');
+        }
+
+        // Modal functionality
+        function openModal(title, description, price, imagePath) {
+            const modal = document.getElementById('productModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('modalImage').src = imagePath;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+        }
+
+        function orderNow() {
+            const title = document.getElementById('modalTitle').textContent;
+            const price = document.getElementById('modalPrice').textContent;
+            alert(`Thank you for your interest in ${title}! Our team will contact you shortly to complete your bespoke order. Price: ${price}`);
+            closeModal();
+        }
+
+        // Event listeners
+        const productModal = document.getElementById('productModal');
+        if (productModal) {
+            productModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (mobileMenu.classList.contains('active') && 
+                !mobileMenu.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Custom scroll function for sticky header
+                    const headerOffset = 88; // Approximate height of the nav bar
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        const newsletterButton = document.querySelector('.newsletter-form button');
+        if (newsletterButton) {
+            newsletterButton.addEventListener('click', function() {
+                const emailInput = this.previousElementSibling;
+                if (emailInput && emailInput.value) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    emailInput.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
